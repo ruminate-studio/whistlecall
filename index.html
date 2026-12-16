@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>휘슬콜 · 팀당 3만 원 출장 심판 (수도권 동부 시범 운영)</title>
+<meta name="description" content="구리·남양주·노원·강동 축구·풋살 매칭전에 중립 출장 심판을 보내드립니다. 4쿼터제 시간·교체 관리, 경기 후 단톡방 결과 카드까지. 배정 확정 전 결제 없음.">
+<meta name="theme-color" content="#0a3320">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="휘슬콜">
+<meta property="og:title" content="팀당 3만 원으로 판정 시비 끝. | 휘슬콜">
+<meta property="og:description" content="수도권 동부 축구·풋살 매칭전 중립 출장 심판. 경기 후 단톡방 결과 카드까지. 배정 확정 전 결제 없음 · 우천 100% 환불">
+<meta property="og:url" content="https://whistlecall.ruminate.studio/">
+<meta property="og:image" content="https://whistlecall.ruminate.studio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f6b3a'/%3E%3Cpath d='M13 10h12v4h-6.3A5.5 5.5 0 1 1 13 10z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='15.5' r='1.6' fill='%23ffd23f'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0d1b14;--ink2:#3d4a43;--muted:#68756d;--line:#e2e8e4;--bg:#f5f7f4;--card:#fff;
+  --g900:#0a3320;--g800:#0d4a2d;--g700:#0f6b3a;--g600:#13864a;--g50:#eef7f1;
+  --yellow:#ffd23f;--away:#24416b;--danger:#c62828;
+  --shadow:0 1px 2px rgba(13,27,20,.06),0 10px 28px rgba(13,27,20,.07);
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{text-wrap:balance}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--g600);outline-offset:2px}
+
+/* 머리글 */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--g700);color:#fff;display:grid;place-items:center;flex:none}
+.brand-mark .icon{width:18px;height:18px}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--g50);color:var(--g700);font-size:12px;font-weight:700;letter-spacing:0}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn .icon{width:18px;height:18px}
+.btn-primary{background:var(--g700);color:#fff}
+.btn-primary:hover{background:var(--g800)}
+.btn-accent{background:var(--yellow);color:var(--ink)}
+.btn-accent:hover{background:#ffdc66}
+.btn-ghost{background:#fff;border-color:var(--line)}
+.btn-ghost:hover{border-color:#c5cfc9}
+.btn-ghost-dark{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.btn-ghost-dark:hover{border-color:rgba(255,255,255,.6)}
+.btn-sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn-lg{min-height:54px;padding:0 24px;font-size:17px;border-radius:14px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.65;cursor:progress}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 100% at 90% 0%,#17673f 0%,var(--g900) 55%,#071f14 100%)}
+.hero :focus-visible{outline-color:var(--yellow)}
+.hero .wrap{position:relative;padding-top:48px;padding-bottom:44px}
+.hero-pitch{position:absolute;right:-140px;top:50%;width:640px;height:auto;transform:translateY(-50%);opacity:.11;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:600}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,210,63,.18);flex:none}
+.hero h1{margin:18px 0 12px;font-size:clamp(30px,8.6vw,60px);line-height:1.16;letter-spacing:-.035em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero-sub{margin:0;max-width:32em;font-size:clamp(16px,2.2vw,19px);color:rgba(255,255,255,.84)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-assure{display:flex;flex-wrap:wrap;gap:6px 16px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(255,255,255,.8)}
+.hero-assure li{display:flex;align-items:center;gap:6px}
+.hero-assure .icon{width:16px;height:16px;color:var(--yellow)}
+
+/* 3단계 */
+.steps{background:#fff;border-bottom:1px solid var(--line)}
+.steps ol{list-style:none;margin:0 auto;max-width:1080px;padding:16px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.steps li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.step-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g700);color:#fff;font-size:14px;display:grid;place-items:center}
+
+/* 공통 섹션 */
+.section{padding:60px 0;scroll-margin-top:56px}
+.section.white{background:#fff}
+.sec-head{max-width:640px;margin-bottom:28px}
+.eyebrow{display:block;margin-bottom:8px;font-size:14px;font-weight:800;color:var(--g700)}
+.sec-head h2{margin:0;font-size:clamp(24px,4.6vw,36px);line-height:1.28;letter-spacing:-.03em;font-weight:800}
+.sec-head p{margin:10px 0 0;font-size:16px;color:var(--ink2)}
+
+/* 핵심 가치 */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.value{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.value-icon{width:44px;height:44px;border-radius:12px;background:var(--g50);color:var(--g700);display:grid;place-items:center;margin-bottom:14px;flex:none}
+.value-icon .icon{width:24px;height:24px}
+.value h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+.value p{margin:0;font-size:15px;color:var(--ink2)}
+
+/* 결과 카드 */
+.result-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
+.copy-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.copy-note{margin:0;font-size:14px;color:var(--muted)}
+.phone{width:100%;max-width:340px;margin:0 auto;padding:10px;border-radius:38px;background:#121614;box-shadow:0 30px 60px -24px rgba(10,51,32,.45)}
+.phone-screen{border-radius:29px;overflow:hidden;background:#cdd8e1}
+.chat-head{display:flex;align-items:center;gap:6px;padding:14px 14px 10px;font-weight:700;font-size:15px;background:#c3d0da}
+.chat-head .icon{width:18px;height:18px}
+.chat-head .count{font-size:14px;font-weight:600;color:#5b6b78}
+.chat-body{padding:10px 12px 16px}
+.rcard{background:#fff;border-radius:16px;overflow:hidden;font-size:13px;line-height:1.45;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rcard-top{padding:12px 14px;background:var(--g800);color:#fff}
+.rcard-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:800}
+.rcard-chip{padding:2px 8px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
+.rcard-meta{margin-top:4px;font-size:12px;color:rgba(255,255,255,.8)}
+.rcard-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px;text-align:center;border-bottom:1px solid var(--line)}
+.rcard-score .team{font-size:14px;font-weight:700;line-height:1.3}
+.rcard-score .team.lose{color:var(--ink2)}
+.rcard-score .score{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcard-q{padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.q-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.q-chip{padding:1px 6px;border-radius:6px;background:var(--g50);color:var(--g800);font-weight:700;font-variant-numeric:tabular-nums}
+.timeline{list-style:none;margin:0;padding:6px 14px}
+.timeline li{display:grid;grid-template-columns:46px 1fr;gap:6px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.timeline li:last-child{border-bottom:0}
+.t-time{padding-top:1px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-main{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.t-main b{font-weight:800}
+.t-team{font-size:12px;font-weight:700;color:var(--g600)}
+.t-team.away{color:var(--away)}
+.t-sub{font-size:12px;color:var(--muted)}
+.ev-goal{width:14px;height:14px;color:var(--ink)}
+.ev-card{width:10px;height:13px;border-radius:2px;background:var(--yellow);border:1px solid #d9ad00;flex:none}
+.pk{padding:0 4px;border-radius:4px;background:var(--ink);color:#fff;font-size:11px;font-weight:800}
+.rcard-stats{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--line)}
+.rcard-stats div{padding:10px 14px;text-align:center}
+.rcard-stats div+div{border-left:1px solid var(--line)}
+.rcard-stats dt{font-size:12px;color:var(--muted)}
+.rcard-stats dd{margin:0;font-size:18px;font-weight:800}
+.rcard-foot{padding:10px 14px;background:var(--bg);font-size:12px;color:var(--muted);text-align:center}
+
+/* 요금제 */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:880px}
+.plan{position:relative;display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.plan.featured{border:2px solid var(--g700);box-shadow:var(--shadow)}
+.plan-name{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;font-weight:800}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 4px;margin:14px 0 2px}
+.price .per{margin-right:4px;font-size:15px;font-weight:600;color:var(--ink2)}
+.price .num{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.price .won{font-size:18px;font-weight:700}
+.total{margin:0;font-size:14px;color:var(--muted)}
+.features{display:grid;gap:10px;flex:1;list-style:none;margin:18px 0 22px;padding:16px 0 0;border-top:1px solid var(--line)}
+.features li{display:flex;gap:8px;font-size:15px}
+.features .icon{width:18px;height:18px;margin-top:3px;color:var(--g600)}
+.plans-note{margin:16px 0 0;font-size:14px;color:var(--muted)}
+
+/* 신청 폼 */
+.apply-grid{display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:start}
+.apply-points{display:grid;gap:10px;list-style:none;margin:24px 0 0;padding:0}
+.apply-points li{display:flex;align-items:center;gap:10px;font-weight:700}
+.apply-points .icon{width:22px;height:22px;padding:3px;border-radius:50%;background:var(--g50);color:var(--g700)}
+.form-card{position:relative;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.req-note{margin:0 0 16px;font-size:13px;color:var(--muted)}
+.req{color:var(--danger)}
+.field{min-width:0;margin:0 0 18px;padding:0;border:0}
+.field>legend,.lbl{display:block;margin:0 0 8px;padding:0;font-size:15px;font-weight:700}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative;display:block;cursor:pointer}
+.choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choice-body{display:flex;flex-direction:column;gap:2px;height:100%;padding:12px 14px 12px 42px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .15s,background-color .15s}
+.choice-body::after{content:"";position:absolute;top:15px;left:14px;width:18px;height:18px;border:1.5px solid #c3ccc6;border-radius:50%;background:#fff}
+.choice:hover .choice-body{border-color:#c3ccc6}
+.choice input:checked+.choice-body{border-color:var(--g700);background:var(--g50);box-shadow:inset 0 0 0 1px var(--g700)}
+.choice input:checked+.choice-body::after{border:5px solid var(--g700)}
+.choice input:focus-visible+.choice-body{outline:3px solid var(--g600);outline-offset:2px}
+.choice-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:15px;font-weight:800}
+.choice-price{font-size:14px;font-weight:700}
+.choice-sub{font-size:12px;color:var(--muted)}
+.choice-simple .choice-body{align-items:center;justify-content:center;min-height:50px;padding:12px;font-weight:700;text-align:center}
+.choice-simple .choice-body::after{display:none}
+.choice-simple input:checked+.choice-body{color:var(--g700)}
+.field.invalid .choice-body{border-color:#e9a5a5}
+.input{display:block;width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;line-height:1.3;-webkit-appearance:none;appearance:none}
+.input::placeholder{color:#9aa59f}
+.input:focus{outline:none;border-color:var(--g700);box-shadow:0 0 0 3px rgba(19,134,74,.16)}
+.input[aria-invalid="true"]{border-color:var(--danger)}
+input[type="date"].input,input[type="time"].input{min-width:0}
+input::-webkit-date-and-time-value{text-align:left}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 .field{margin-bottom:18px}
+.help{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.error{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--danger)}
+.hp{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.assure{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px;font-size:14px;font-weight:700;color:var(--g700);text-align:center}
+.assure .icon{width:16px;height:16px}
+.form-foot{margin:10px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.privacy{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+.privacy summary{display:inline;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.privacy summary::-webkit-details-marker{display:none}
+.privacy p{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);text-align:left;line-height:1.6}
+.form-status{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#fdecea;color:var(--danger);font-size:14px;font-weight:600}
+.done{padding:8px 0;text-align:center}
+.done:focus{outline:none}
+.done-icon{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--g700);color:#fff}
+.done-icon .icon{width:28px;height:28px;stroke-width:2.6}
+.done h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.done p{margin:0;color:var(--ink2)}
+.done-summary{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14px;text-align:left}
+.done-summary dt{color:var(--muted)}
+.done-summary dd{margin:0;font-weight:700;min-width:0}
+.done-note{font-size:14px;margin-bottom:16px!important}
+
+/* 자주 묻는 질문 */
+.faq{max-width:760px}
+.faq details{margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;font-size:16px;font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .icon{color:var(--g700);transition:transform .2s}
+.faq details[open] summary .icon{transform:rotate(45deg)}
+.faq .answer{padding:0 20px 18px;font-size:15px;color:var(--ink2)}
+.faq .answer p{margin:0 0 10px}
+.faq .answer p:last-child{margin:0}
+
+/* 바닥글 */
+.site-footer{padding:32px 0 40px;background:var(--ink);color:rgba(255,255,255,.68);font-size:13px}
+.site-footer .brand{color:#fff;font-size:16px}
+.site-footer .badge{background:rgba(255,255,255,.1);color:#cfe9d8}
+.site-footer p{margin:12px 0 0}
+
+@media (max-width:900px){
+  .result-grid{grid-template-columns:1fr;gap:28px}
+  .apply-grid{grid-template-columns:1fr;gap:20px}
+  .apply-points{display:none}
+}
+@media (max-width:767px){
+  .values{grid-template-columns:1fr;gap:10px}
+  .value{display:flex;align-items:flex-start;gap:14px;padding:16px}
+  .value-icon{margin:0}
+  .plans{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .section{padding:44px 0}
+  .sec-head{margin-bottom:22px}
+  .hero .wrap{padding-top:36px;padding-bottom:36px}
+  .steps ol{padding:14px 12px}
+  .steps li{flex-direction:column;gap:6px;font-size:13px;line-height:1.35;text-align:center}
+  .form-card{padding:18px;border-radius:16px}
+  .plan{padding:20px}
+  .price .num{font-size:36px}
+  .features{margin:14px 0 18px;padding-top:14px;gap:8px}
+}
+@media (max-width:480px){
+  #field-plan .choice-grid{grid-template-columns:1fr}
+  #field-plan .choice-body{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+  #field-plan .choice-body::after{top:50%;transform:translateY(-50%)}
+  #field-plan .choice-title{grid-row:1/3}
+  #field-plan .choice-price,#field-plan .choice-sub{text-align:right}
+}
+@media (max-width:359px){
+  .wrap{padding:0 16px}
+  .row2,.choice-grid{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-whistle" viewBox="0 0 24 24"><path d="M9 7h12v4h-6.34A6 6 0 1 1 9 7z"/><circle cx="9" cy="13" r="1.6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-2.9 8-7 9.5-4.1-1.5-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 2M10 2.5h4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.3-4.1A8 8 0 1 1 20 11.5z"/><path d="M8.5 10h7M8.5 13.5H13"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5V5a1.5 1.5 0 0 0-1.5-1.5h-8A1.5 1.5 0 0 0 4 5v8a1.5 1.5 0 0 0 1.5 1.5H6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.6l3.6 2.6-1.4 4.2H9.8l-1.4-4.2z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="휘슬콜 처음으로">
+      <span class="brand-mark"><svg class="icon"><use href="#i-whistle"/></svg></span>
+      휘슬콜
+      <span class="badge">시범 운영</span>
+    </a>
+    <a class="btn btn-primary btn-sm" href="#apply">배정 신청</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="hero-pitch" viewBox="0 0 600 400" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true">
+      <rect x="10" y="10" width="580" height="380" rx="6"/>
+      <path d="M300 10v380"/>
+      <circle cx="300" cy="200" r="62"/>
+      <circle cx="300" cy="200" r="4" fill="#fff"/>
+      <rect x="10" y="105" width="96" height="190"/>
+      <rect x="494" y="105" width="96" height="190"/>
+      <rect x="10" y="160" width="36" height="80"/>
+      <rect x="554" y="160" width="36" height="80"/>
+    </svg>
+    <div class="wrap">
+      <span class="pill"><span class="dot"></span>수도권 동부 시범 운영 · 배정 확정 전 0원</span>
+      <h1>팀당 3만 원으로<br><em>판정 시비 끝.</em></h1>
+      <p class="hero-sub">중립 출장 심판이 시간·교체·파울을 보고, 경기 후 단톡방에 결과 카드까지 올려드립니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent btn-lg" href="#apply">심판 배정 신청하기<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost-dark btn-lg" href="#pricing">요금제 보기</a>
+      </div>
+      <ul class="hero-assure">
+        <li><svg class="icon"><use href="#i-check"/></svg>배정 확정 전 결제 없음</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>우천 100% 환불</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="steps" aria-label="신청 절차">
+    <ol>
+      <li><span class="step-num">1</span>신청서 1분 작성</li>
+      <li><span class="step-num">2</span>2시간 내 배정 확인</li>
+      <li><span class="step-num">3</span>확정 후 입금 안내</li>
+    </ol>
+  </nav>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">왜 부르나요</span>
+        <h2>심판 한 명이, 경기 분위기를 바꿉니다.</h2>
+      </div>
+      <ul class="values">
+        <li class="value">
+          <span class="value-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <div><h3>중립 판정·위험 태클 제어</h3><p>같은 기준, 위험한 태클은 즉시 제어</p></div>
+        </li>
+        <li class="value">
+          <span class="value-icon"><svg class="icon"><use href="#i-timer"/></svg></span>
+          <div><h3>시간·교체 깔끔한 진행</h3><p>4쿼터제(또는 전후반) 시간과 교체를 심판이 관리</p></div>
+        </li>
+        <li class="value">
+          <span class="value-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <div><h3>경기 후 카톡 결과 카드</h3><p>스코어·득점·경고를 바로 공유</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section white" id="result">
+    <div class="wrap result-grid">
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">경기 결과 카드</span>
+          <h2>경기 끝나면, 단톡방에 카드 한 장.</h2>
+          <p>주관 평가 없이 스코어·득점·도움·경고만 담습니다. 그대로 공유하면 끝.</p>
+        </div>
+        <div class="copy-row">
+          <button type="button" class="btn btn-ghost" id="copy-summary"><svg class="icon"><use href="#i-copy"/></svg><span>요약 텍스트 복사</span></button>
+          <p class="copy-note">이미지 카드와 텍스트 요약을 함께 보내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="phone" role="img" aria-label="단톡방에 공유된 경기 결과 카드 예시: FC 구리 3대 2 노원 유나이티드">
+        <div class="phone-screen" aria-hidden="true">
+          <div class="chat-head"><svg class="icon"><use href="#i-back"/></svg>FC 구리 매칭 단톡 <span class="count">14</span></div>
+          <div class="chat-body">
+            <article class="rcard">
+              <div class="rcard-top">
+                <div class="rcard-title">경기 결과 <span class="rcard-chip">풋살 6:6</span></div>
+                <div class="rcard-meta">2026. 12. 13. (일) 09:00 · 구리시민체육공원 풋살장 A</div>
+              </div>
+              <div class="rcard-score">
+                <span class="team">FC 구리</span>
+                <span class="score">3:2</span>
+                <span class="team lose">노원 유나이티드</span>
+              </div>
+              <div class="rcard-q">
+                4쿼터제 (25분×4Q)
+                <div class="q-chips"><span class="q-chip">1Q 1:0</span><span class="q-chip">2Q 0:1</span><span class="q-chip">3Q 1:1</span><span class="q-chip">4Q 1:0</span></div>
+              </div>
+              <ul class="timeline">
+                <li><span class="t-time">1Q 12'</span><div><div class="t-main"><svg class="icon ev-goal"><use href="#i-ball"/></svg><span class="t-team">FC 구리</span><b>김민준</b></div><div class="t-sub">도움 박서준</div></div></li>
+                <li><span class="t-time">2Q 08'</span><div><div class="t-main"><svg class="icon ev-goal"><use href="#i-ball"/></svg><span class="t-team away">노원 유나이티드</span><b>이도윤</b></div></div></li>
+                <li><span class="t-time">3Q 05'</span><div><div class="t-main"><svg class="icon ev-goal"><use href="#i-ball"/></svg><span class="t-team">FC 구리</span><b>최현우</b><span class="pk">PK</span></div></div></li>
+                <li><span class="t-time">3Q 14'</span><div><div class="t-main"><span class="ev-card"></span><span class="t-team away">노원 유나이티드</span><b>오재현</b></div><div class="t-sub">경고</div></div></li>
+                <li><span class="t-time">3Q 21'</span><div><div class="t-main"><svg class="icon ev-goal"><use href="#i-ball"/></svg><span class="t-team away">노원 유나이티드</span><b>정시우</b></div><div class="t-sub">도움 한예준</div></div></li>
+                <li><span class="t-time">4Q 18'</span><div><div class="t-main"><svg class="icon ev-goal"><use href="#i-ball"/></svg><span class="t-team">FC 구리</span><b>박서준</b></div><div class="t-sub">도움 김민준</div></div></li>
+              </ul>
+              <dl class="rcard-stats">
+                <div><dt>총 득점</dt><dd>5골</dd></div>
+                <div><dt>경고</dt><dd>1</dd></div>
+              </dl>
+              <div class="rcard-foot">진행 · 휘슬콜 출장 심판 (주심 1인)</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">요금제</span>
+        <h2>필요한 만큼만, 팀당 절반씩.</h2>
+        <p>양 팀이 반반 나눠 부담합니다. 결제는 배정이 확정된 뒤에만 안내드립니다.</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <h3 class="plan-name">기본형</h3>
+          <p class="price"><span class="per">팀당</span><span class="num">30,000</span><span class="won">원</span></p>
+          <p class="total">2팀 합계 60,000원</p>
+          <ul class="features">
+            <li><svg class="icon"><use href="#i-check"/></svg>주심 1인 파견 90~120분</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>4쿼터제 기본 (전후반 진행도 가능)</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>최종 스코어 텍스트 요약</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#apply" data-plan="기본형">이 요금제로 신청</a>
+        </article>
+        <article class="plan featured">
+          <h3 class="plan-name">기록 패키지 <span class="tag">추천</span></h3>
+          <p class="price"><span class="per">팀당</span><span class="num">37,500</span><span class="won">원</span></p>
+          <p class="total">2팀 합계 75,000원</p>
+          <ul class="features">
+            <li><svg class="icon"><use href="#i-check"/></svg>기본형 전체 포함</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>득점·어시·경고 타임라인</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>카톡 공유용 결과 카드 (이미지+텍스트)</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#apply" data-plan="기록 패키지">이 요금제로 신청</a>
+        </article>
+      </div>
+      <p class="plans-note">현재 수도권 동부(구리·남양주·노원·강동)만 배정 가능합니다. 시범 운영 이후 요금은 변경될 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section white" id="apply">
+    <div class="wrap apply-grid">
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">예약 신청</span>
+          <h2>1분이면 신청 끝.</h2>
+          <p>배정이 확정된 뒤에만 입금 안내를 드립니다.</p>
+        </div>
+        <ul class="apply-points">
+          <li><svg class="icon"><use href="#i-check"/></svg>배정 확정 전 결제 없음</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>2시간 내 배정 확인</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>우천 100% 환불</li>
+        </ul>
+      </div>
+
+      <div class="form-card">
+        <form id="apply-form" novalidate>
+          <p class="req-note"><span class="req">*</span> 표시는 필수 항목입니다.</p>
+
+          <fieldset class="field" id="field-plan">
+            <legend>선택 요금제 <span class="req">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="plan" value="기본형" aria-describedby="err-plan">
+                <span class="choice-body">
+                  <span class="choice-title">기본형</span>
+                  <span class="choice-price">팀당 30,000원</span>
+                  <span class="choice-sub">합계 60,000원</span>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="plan" value="기록 패키지" aria-describedby="err-plan">
+                <span class="choice-body">
+                  <span class="choice-title">기록 패키지 <span class="tag">추천</span></span>
+                  <span class="choice-price">팀당 37,500원</span>
+                  <span class="choice-sub">합계 75,000원</span>
+                </span>
+              </label>
+            </div>
+            <p class="error" id="err-plan" hidden>요금제를 골라주세요.</p>
+          </fieldset>
+
+          <fieldset class="field" id="field-format">
+            <legend>경기 형태 <span class="req">*</span></legend>
+            <div class="choice-grid">
+              <label class="choice choice-simple">
+                <input type="radio" name="format" value="11:11 축구" aria-describedby="err-format">
+                <span class="choice-body">11:11 축구</span>
+              </label>
+              <label class="choice choice-simple">
+                <input type="radio" name="format" value="5:5~6:6 풋살" aria-describedby="err-format">
+                <span class="choice-body">5:5~6:6 풋살</span>
+              </label>
+            </div>
+            <p class="error" id="err-format" hidden>경기 형태를 골라주세요.</p>
+          </fieldset>
+
+          <div class="row2">
+            <div class="field" id="field-date">
+              <label class="lbl" for="f-date">경기 날짜 <span class="req">*</span></label>
+              <input class="input" id="f-date" name="date" type="date" aria-describedby="err-date">
+              <p class="error" id="err-date" hidden>경기 날짜를 골라주세요.</p>
+            </div>
+            <div class="field" id="field-time">
+              <label class="lbl" for="f-time">시작 시간 <span class="req">*</span></label>
+              <input class="input" id="f-time" name="time" type="time" step="600" aria-describedby="err-time">
+              <p class="error" id="err-time" hidden>시작 시간을 골라주세요.</p>
+            </div>
+          </div>
+
+          <div class="field" id="field-venue">
+            <label class="lbl" for="f-venue">구장명 (또는 지역) <span class="req">*</span></label>
+            <input class="input" id="f-venue" name="venue" type="text" maxlength="80" placeholder="예: 구리시민체육공원 풋살장, 남양주 다산동" aria-describedby="err-venue">
+            <p class="error" id="err-venue" hidden>구장명이나 지역을 적어주세요.</p>
+          </div>
+
+          <div class="field" id="field-contact">
+            <label class="lbl" for="f-contact">신청자 연락처 <span class="req">*</span></label>
+            <input class="input" id="f-contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-1234-5678" aria-describedby="help-contact err-contact">
+            <p class="help" id="help-contact">배정 안내를 받을 연락처를 적어주세요.</p>
+            <p class="error" id="err-contact" hidden>연락 가능한 전화번호를 적어주세요.</p>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">웹사이트</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="assure"><svg class="icon"><use href="#i-check"/></svg>배정 확정 시에만 입금 안내 · 2시간 내 연락</p>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">심판 배정 신청하기</button>
+          <p class="form-status" id="form-status" role="alert" hidden></p>
+          <p class="form-foot">지금은 신청만 접수합니다. 연락처는 배정 안내에만 사용합니다.</p>
+          <details class="privacy">
+            <summary>개인정보 수집·이용 안내</summary>
+            <p>수집 항목: 연락처, 경기 정보(요금제·형태·날짜·시간·구장)<br>이용 목적: 심판 배정 가능 여부와 입금 안내 연락<br>보유 기간: 안내를 마친 날부터 3개월 뒤 파기</p>
+          </details>
+        </form>
+
+        <div class="done" id="apply-done" tabindex="-1" hidden>
+          <div class="done-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+          <h3>신청이 접수됐어요</h3>
+          <p>2시간 안에 적어주신 연락처로 배정 가능 여부를 안내드릴게요.</p>
+          <dl class="done-summary" id="done-summary"></dl>
+          <p class="done-note">배정이 확정되기 전에는 어떤 비용도 발생하지 않습니다.</p>
+          <button type="button" class="btn btn-ghost" id="apply-again">다른 경기도 신청하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2>신청 전에 많이 묻는 세 가지</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>취소·우천 시 환불은 어떻게 되나요?<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <div class="answer">
+            <p>경기 시작 24시간 전까지 취소를 알려주시면 전액 환불하거나 다른 날짜로 일정을 변경해 드립니다. 경기 당일 취소나 노쇼의 경우에는 심판 배정이 이미 완료된 상태라 환불이 어렵습니다.</p>
+            <p>우천 경보, 구장 측의 일방적인 경기 취소 등 구장 사정으로 경기가 열리지 못한 경우에는 공지 화면 등 확인 가능한 자료를 보내주시면 전액 환불 또는 무료 일정 변경을 도와드립니다. 입금 전에는 어떤 경우에도 비용이 발생하지 않습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>심판은 어떤 기준으로 배정되나요?<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <div class="answer">
+            <p>아마추어 리그·동호회 경기 진행 경험자나 선수·체육 전공자 중 사전 규칙 확인과 신원 인증을 거친 분만 배정합니다. 경기 전 양 팀과 오프사이드·슬라이딩 태클 기준을 먼저 맞추고, 경기 후 양 팀의 판정·매너 평가를 반영해 배정 품질을 관리합니다.</p>
+            <p>시범 운영 지역(구리·남양주·노원·강동)에서 배정 가능한 심판은 경기 일정과 구장 위치를 확인한 뒤 개별 안내드립니다. 경기 중 판정과 관련된 문의는 심판이 경기 종료 후 정리해 전달합니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>양 팀 반반 정산은 어떻게 진행되나요?<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <div class="answer">
+            <p>기본형 60,000원은 팀당 30,000원, 기록 패키지 75,000원은 팀당 37,500원으로 양 팀이 절반씩 부담합니다. 두 팀 총무가 각자 입금하거나, 한 팀에서 전액을 입금한 뒤 두 팀이 내부에서 정산하셔도 됩니다.</p>
+            <p>입금 계좌와 금액은 심판 매칭이 확정된 뒤에 보내드리는 안내 메시지에 함께 적어드립니다. 신청만으로는 어떤 결제도 일어나지 않습니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-whistle"/></svg></span>휘슬콜 <span class="badge">시범 운영</span></div>
+    <p>수도권 동부(구리·남양주·노원·강동) 시범 운영 중 · 문의는 예약 신청 폼에 남겨주시면 순서대로 연락드립니다.</p>
+    <p>© 2026 휘슬콜. 시범 운영 단계의 서비스로, 정식 출시 전 운영 내용과 요금이 변경될 수 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // 신청 수신처: 구글 Apps Script 웹앱 URL(…/exec).
+  // 비워 두면 아무것도 보내지 않고 화면에서만 접수 완료를 보여준다(테스트 모드).
+  var SUBMIT_ENDPOINT = '';
+
+  var PLAN_LABEL = { '기본형': '기본형 (팀당 30,000원)', '기록 패키지': '기록 패키지 (팀당 37,500원)' };
+  var WEEKDAY = '일월화수목금토';
+
+  /* ---------- 유입 정보 (개인 식별 정보 없음) ---------- */
+  function store(kind) {
+    try { return window[kind]; } catch (e) { return null; }
+  }
+  var local = store('localStorage');
+  var session = store('sessionStorage');
+
+  function visitorId() {
+    var id = local && local.getItem('wc_vid');
+    if (!id) {
+      id = Math.random().toString(36).slice(2, 10);
+      if (local) local.setItem('wc_vid', id);
+    }
+    return id;
+  }
+
+  function firstTouch(name) {
+    var v = new URLSearchParams(location.search).get(name);
+    if (v) { if (session) session.setItem('wc_' + name, v); return v; }
+    return (session && session.getItem('wc_' + name)) || '';
+  }
+
+  function inAppName() {
+    var ua = navigator.userAgent;
+    if (/KAKAOTALK/i.test(ua)) return '카카오톡';
+    if (/NAVER\(inapp/i.test(ua)) return '네이버';
+    if (/BAND\//i.test(ua)) return '밴드';
+    if (/Instagram/i.test(ua)) return '인스타그램';
+    if (/Barcelona|Threads/i.test(ua)) return '스레드';
+    if (/FBAN|FBAV/i.test(ua)) return '페이스북';
+    if (/DaumApps/i.test(ua)) return '다음';
+    return '';
+  }
+
+  function referrerHost() {
+    try {
+      var host = document.referrer ? new URL(document.referrer).hostname : '';
+      return host === location.hostname ? '' : host;
+    } catch (e) { return ''; }
+  }
+
+  var ctx = {
+    '유입': firstTouch('utm_source') || firstTouch('src'),
+    '캠페인': firstTouch('utm_campaign'),
+    '앱': inAppName(),
+    '이전페이지': referrerHost(),
+    '기기': window.matchMedia('(max-width: 767px)').matches ? '모바일' : '데스크톱',
+    '방문자': visitorId()
+  };
+
+  function track(step) {
+    if (!SUBMIT_ENDPOINT) return;
+    var key = 'wc_ev_' + step;
+    if (session) {
+      if (session.getItem(key)) return;
+      session.setItem(key, '1');
+    }
+    var body = JSON.stringify(Object.assign({ _event: 'visit', '단계': step }, ctx));
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(SUBMIT_ENDPOINT, new Blob([body], { type: 'text/plain;charset=utf-8' }))) return;
+    } catch (e) { /* 아래 fetch로 */ }
+    fetch(SUBMIT_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: body }).catch(function () {});
+  }
+
+  track('방문');
+
+  /* ---------- 결과 카드 요약 복사 ---------- */
+  var SUMMARY = [
+    '[휘슬콜 경기 결과] 풋살 6:6',
+    '2026. 12. 13. (일) 09:00 · 구리시민체육공원 풋살장 A',
+    '',
+    'FC 구리 3 : 2 노원 유나이티드',
+    '4쿼터제 (25분×4Q) · 1Q 1:0 · 2Q 0:1 · 3Q 1:1 · 4Q 1:0',
+    '',
+    "⚽ 1Q 12' FC 구리 김민준 (도움 박서준)",
+    "⚽ 2Q 08' 노원 유나이티드 이도윤",
+    "⚽ 3Q 05' FC 구리 최현우 (PK)",
+    "🟨 3Q 14' 노원 유나이티드 오재현 경고",
+    "⚽ 3Q 21' 노원 유나이티드 정시우 (도움 한예준)",
+    "⚽ 4Q 18' FC 구리 박서준 (도움 김민준)",
+    '',
+    '총 득점 5골 · 경고 1',
+    '진행 · 휘슬콜 출장 심판 (주심 1인)'
+  ].join('\n');
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return legacyCopy(text);
+  }
+
+  // 인앱 브라우저처럼 클립보드 API가 막힌 곳용
+  function legacyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { resolve(); } else { reject(new Error('copy failed')); }
+    });
+  }
+
+  var copyBtn = document.getElementById('copy-summary');
+  var copyLabel = copyBtn.querySelector('span');
+  var copyTimer;
+  copyBtn.addEventListener('click', function () {
+    copyText(SUMMARY).then(function () {
+      copyLabel.textContent = '복사했어요';
+    }, function () {
+      copyLabel.textContent = '복사하지 못했어요';
+    }).then(function () {
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyLabel.textContent = '요약 텍스트 복사'; }, 2000);
+    });
+  });
+
+  /* ---------- 신청 폼 ---------- */
+  var form = document.getElementById('apply-form');
+  var done = document.getElementById('apply-done');
+  var submitBtn = document.getElementById('submit-btn');
+  var statusEl = document.getElementById('form-status');
+  var dateInput = document.getElementById('f-date');
+  var contactInput = document.getElementById('f-contact');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  dateInput.min = todayStr();
+
+  function prettyDate(value) {
+    var p = value.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return p[0] + '. ' + p[1] + '. ' + p[2] + '. (' + WEEKDAY[d.getDay()] + ')';
+  }
+
+  function digits(v) { return v.replace(/\D/g, ''); }
+
+  function formatPhone(v) {
+    var d = digits(v);
+    if (/^01\d{8}$/.test(d)) return d.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    if (/^01\d{9}$/.test(d)) return d.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    return v.trim();
+  }
+
+  contactInput.addEventListener('blur', function () {
+    if (contactInput.value) contactInput.value = formatPhone(contactInput.value);
+  });
+
+  var startedTracked = false;
+  form.addEventListener('focusin', function () {
+    if (startedTracked) return;
+    startedTracked = true;
+    track('폼 작성 시작');
+  });
+
+  // 요금제 카드의 '이 요금제로 신청' → 폼에서 해당 요금제를 미리 선택
+  Array.prototype.forEach.call(document.querySelectorAll('[data-plan]'), function (link) {
+    link.addEventListener('click', function () {
+      var radio = form.querySelector('input[name="plan"][value="' + link.getAttribute('data-plan') + '"]');
+      if (radio) { radio.checked = true; setError('plan', false); }
+    });
+  });
+
+  function setError(name, on) {
+    var err = document.getElementById('err-' + name);
+    var field = document.getElementById('field-' + name);
+    if (err) err.hidden = !on;
+    if (field) field.classList.toggle('invalid', on);
+    var input = form.querySelector('[name="' + name + '"]');
+    if (input && input.type !== 'radio') input.setAttribute('aria-invalid', on ? 'true' : 'false');
+  }
+
+  function checked(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function validate() {
+    var v = {
+      plan: checked('plan'),
+      format: checked('format'),
+      date: form.date.value,
+      time: form.time.value,
+      venue: form.venue.value.trim(),
+      contact: form.contact.value.trim()
+    };
+    var bad = {
+      plan: !v.plan,
+      format: !v.format,
+      date: !v.date || v.date < dateInput.min,
+      time: !v.time,
+      venue: v.venue.length < 2,
+      contact: digits(v.contact).length < 9 || digits(v.contact).length > 12
+    };
+    var first = null;
+    Object.keys(bad).forEach(function (k) {
+      setError(k, bad[k]);
+      if (bad[k] && !first) first = k;
+    });
+    if (bad.date && v.date && v.date < dateInput.min) {
+      document.getElementById('err-date').textContent = '오늘 이후 날짜를 골라주세요.';
+    } else {
+      document.getElementById('err-date').textContent = '경기 날짜를 골라주세요.';
+    }
+    if (first) {
+      var field = document.getElementById('field-' + first);
+      var target = form.querySelector('[name="' + first + '"]');
+      if (field) field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (target) target.focus({ preventScroll: true });
+      return null;
+    }
+    return v;
+  }
+
+  ['plan', 'format'].forEach(function (name) {
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="' + name + '"]'), function (r) {
+      r.addEventListener('change', function () { setError(name, false); });
+    });
+  });
+  ['date', 'time', 'venue', 'contact'].forEach(function (name) {
+    form[name].addEventListener('input', function () { setError(name, false); });
+  });
+
+  function applicationId() {
+    var d = new Date();
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var s = '';
+    for (var i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return 'WC' + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + s;
+  }
+
+  function postApplication(payload) {
+    var body = JSON.stringify(payload);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+    return fetch(SUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body,
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.json().catch(function () { return null; }).then(function (json) {
+        if (!res.ok || !json || json.ok !== true) throw new Error('rejected');
+      });
+    }, function (err) {
+      if (err && err.name === 'AbortError') throw err;
+      // 응답을 읽지 못하는 브라우저(CORS 제한 등)용: 응답 확인 없이 한 번 더 보낸다.
+      // 같은 신청번호로 중복 줄이 생길 수 있지만 신청을 놓치는 것보다 낫다.
+      return fetch(SUBMIT_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body }).then(function () {});
+    }).finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  function showStatus(msg) {
+    statusEl.textContent = msg;
+    statusEl.hidden = !msg;
+  }
+
+  function setBusy(on) {
+    submitBtn.disabled = on;
+    submitBtn.textContent = on ? '신청 보내는 중…' : '심판 배정 신청하기';
+  }
+
+  function renderDone(payload, v) {
+    var rows = [
+      ['신청번호', payload['신청번호']],
+      ['요금제', PLAN_LABEL[v.plan]],
+      ['경기 형태', v.format],
+      ['일시', prettyDate(v.date) + ' ' + v.time],
+      ['구장', v.venue],
+      ['연락처', payload['연락처']]
+    ];
+    var dl = document.getElementById('done-summary');
+    dl.textContent = '';
+    rows.forEach(function (r) {
+      var dt = document.createElement('dt');
+      var dd = document.createElement('dd');
+      dt.textContent = r[0];
+      dd.textContent = r[1];
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+    });
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    showStatus('');
+    var v = validate();
+    if (!v) return;
+
+    var payload = Object.assign({
+      '신청번호': applicationId(),
+      '요금제': PLAN_LABEL[v.plan],
+      '경기형태': v.format,
+      '경기날짜': v.date,
+      '시작시간': v.time,
+      '구장': v.venue,
+      '연락처': formatPhone(v.contact)
+    }, ctx, { _hp: form.website.value });
+
+    setBusy(true);
+    var send = SUBMIT_ENDPOINT
+      ? postApplication(payload)
+      : new Promise(function (resolve) {
+          console.info('[휘슬콜] SUBMIT_ENDPOINT가 비어 있어 테스트 모드로 동작합니다. 전송되지 않은 신청:', payload);
+          setTimeout(resolve, 400);
+        });
+
+    send.then(function () {
+      renderDone(payload, v);
+    }, function () {
+      showStatus('신청을 보내지 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러주세요.');
+    }).finally(function () {
+      setBusy(false);
+    });
+  });
+
+  document.getElementById('apply-again').addEventListener('click', function () {
+    form.reset();
+    ['plan', 'format', 'date', 'time', 'venue', 'contact'].forEach(function (k) { setError(k, false); });
+    done.hidden = true;
+    form.hidden = false;
+    form.querySelector('input[name="plan"]').focus();
+  });
+})();
+</script>
+</body>
+</html>
